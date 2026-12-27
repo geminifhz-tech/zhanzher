@@ -1,0 +1,4 @@
+[Service]
+Environment=SPOT_TLS_PORT=8443
+LoadCredential=tls-chain:/opt/spotkit-acme/etc/live/PUBLIC_IPV4/fullchain.pem
+LoadCredential=tls-key:/opt/spotkit-acme/etc/live/PUBLIC_IPV4/privkey.pem

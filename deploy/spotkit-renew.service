@@ -1,0 +1,11 @@
+[Unit]
+Description=Renew the SpotKit IP certificate
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+ExecStart=/opt/spotkit-acme/venv/bin/certbot renew --non-interactive --no-random-sleep-on-renew --config-dir /opt/spotkit-acme/etc --work-dir /opt/spotkit-acme/run --logs-dir /opt/spotkit-acme/logs --deploy-hook "/usr/bin/systemctl try-restart spotkit.service"

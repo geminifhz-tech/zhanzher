@@ -1,0 +1,8 @@
+# For a DNS name pointing at this host. Caddy obtains and renews the domain certificate.
+{$SPOT_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 700KB
+    }
+    reverse_proxy 127.0.0.1:4176
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef3fa" id="theme">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/spot.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/mobile.css">
+<link rel="stylesheet" href="/discover.css">
+<link rel="stylesheet" href="/timing.css">
+<link rel="stylesheet" href="/camera.css">
+<link rel="stylesheet" href="/polish.css">
+<title>附近机位 · 站这儿</title>
+</head>
+<body>
+<main id="screen" aria-label="附近机位">
+  <div id="explore">
+    <div id="mapWrap">
+      <div id="base"></div>
+      <div id="embed"></div>
+      <div id="gaode"></div>
+      <div id="perspective"></div>
+      <div id="tapLayer"></div>
+      <div id="pins"></div>
+      <div id="attribution"></div>
+    </div>
+    <div id="top" class="safe-top"></div>
+    <div id="mapTools"></div>
+    <div id="panel" class="safe-bottom"></div>
+  </div>
+  <section id="capture" aria-label="跟拍" hidden>
+    <section id="shootIntro" aria-labelledby="introTitle" hidden>
+      <header class="introNav">
+        <button type="button" data-action="leave" aria-label="退出跟拍" id="introBack"></button>
+        <h1 id="introTitle">拍摄参考图</h1>
+        <button type="button" data-action="album" id="introAlbum">相册</button>
+      </header>
+      <div class="introBody">
+        <div id="introFrame"></div>
+        <div class="introCopy">
+          <h2 id="introAim"></h2>
+          <p id="introPose"></p>
+        </div>
+      </div>
+      <div class="introAction">
+        <button type="button" class="primary" data-action="begin" id="beginShoot" aria-describedby="introStatus"></button>
+        <p id="introStatus" role="status"></p>
+      </div>
+    </section>
+    <canvas id="finder"></canvas><video muted playsinline autoplay id="feed" aria-hidden="true"></video>
+    <canvas id="overlay"></canvas>
+    <div class="shade"></div>
+    <div id="cameraTop" class="safe-top"></div>
+    <div id="cameraFoot" class="safe-bottom"></div>
+    <div id="blink"></div>
+  </section>
+  <div id="modal" hidden><div class="scrim" data-action="dismiss"></div><section id="sheet" class="safe-bottom" role="dialog" aria-modal="true"></section></div>
+  <div id="toast" hidden role="status"></div>
+  <input id="file" type="file" accept="image/*" hidden>
+  <input id="findFile" type="file" accept="image/*" hidden>
+  <input id="snap" type="file" accept="image/*" capture="environment" hidden>
+</main>
+<aside id="companion" hidden><a href="/phone" target="_blank" rel="noopener" id="phoneLink">手机扫码体验</a></aside>
+<script type="module" src="/main.mjs"></script>
+</body></html>

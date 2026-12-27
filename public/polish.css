@@ -1,0 +1,456 @@
+:root {
+  --glass: #ffffffed;
+  --shadow: 0 2px 6px #1e385612, 0 5px 19px #19355b10, 0 0 0 0.5px #2b486612;
+  --ink: #121c2a;
+  --blue: #1164f5;
+}
+#top {
+  inset: calc(12px + var(--safe-top)) 14px auto;
+}
+#top .bar,
+#mapTools .circle,
+.filters .filter,
+.split .circle {
+  backdrop-filter: blur(19px) saturate(155%);
+  -webkit-backdrop-filter: blur(19px) saturate(155%);
+}
+.browse .bar {
+  height: 58px;
+  gap: 3px;
+  padding-right: 4px;
+}
+.bar .areaTitle {
+  align-items: start;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.2;
+  text-align: left;
+  flex: 1;
+  white-space: nowrap;
+  padding-block: 3px;
+}
+.areaTitle strong {
+  padding: 0;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+.areaTitle small {
+  color: #627087;
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+#top .bar .imageSearch {
+  font-size: 13px;
+  height: 36px;
+  border-radius: 22px;
+  gap: 5px;
+}
+.browse .imageSearch {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 2px 5px #176afa20;
+}
+.filters {
+  gap: 7px;
+  margin-top: 9px;
+}
+.filters .filter {
+  height: 35px;
+  font-weight: 550;
+  font-size: 13px;
+  padding: 0 12px;
+  gap: 5px;
+  width: auto;
+  flex-direction: row;
+  border-radius: 20px;
+}
+.filters .filter svg {
+  opacity: 0.66;
+}
+.filters .districtBtn {
+  margin-left: auto;
+  color: #194070;
+}
+.filters .districtBtn svg {
+  color: var(--blue);
+  opacity: 1;
+}
+#mapTools .tilt {
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+}
+#mapTools {
+  gap: 10px;
+  bottom: calc(var(--sheetH) + 48px);
+}
+#attribution {
+  bottom: 9px;
+  right: 10px;
+  background: #ffffffeb;
+}
+#sheet,
+#panel {
+  border-radius: 28px 28px 0 0;
+  box-shadow:
+    0 -1px 1px #30436205,
+    0 -8px 30px #12305812;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+#panel::-webkit-scrollbar,
+#sheet::-webkit-scrollbar {
+  display: none;
+}
+#panel .grip,
+#sheet .grip {
+  height: 23px;
+  touch-action: none;
+  cursor: grab;
+}
+#panel .grip:active,
+#sheet .grip:active {
+  cursor: grabbing;
+}
+.grip:before {
+  width: 36px;
+  height: 5px;
+  background: #dadddf;
+}
+.preview {
+  touch-action: none;
+}
+.preview .cover {
+  border-radius: 18px;
+}
+.preview .people {
+  color: #697788;
+}
+.preview .distance {
+  color: #234666;
+}
+.preview .distance svg {
+  color: var(--blue);
+}
+.sampleNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 12px 0 0;
+  color: #586b80;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sampleNote svg {
+  flex: none;
+}
+@media (max-height: 720px) {
+  .sampleNote {
+    margin-top: 7px;
+  }
+}
+@media (max-height: 610px) {
+  .browse .pin.selected button {
+    width: 68px;
+    height: 66px;
+  }
+  .browse .pin.selected b {
+    font-size: 12px;
+  }
+}
+.movingPhoto {
+  position: absolute;
+  z-index: 10;
+  border-radius: 16px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.detail #panel {
+  border-radius: 23px 23px 0 0;
+}
+.detail #panel .grip:before {
+  height: 4px;
+  width: 32px;
+}
+.detail .bottomActions button {
+  height: 46px;
+  border-radius: 15px;
+  box-shadow: none;
+  font-weight: 560;
+}
+.detail .bottomActions .soft {
+  background: #f0f3f8;
+  color: #195cca;
+}
+#modal .scrim {
+  background: rgba(7, 20, 38, 0.32);
+}
+#modal.closing {
+  pointer-events: none;
+}
+#sheet .sheetTitle {
+  touch-action: none;
+}
+#sheet h2 {
+  font-size: 21px;
+  letter-spacing: -0.45px;
+}
+.noResults .primary {
+  flex: none;
+}
+.noResults small {
+  display: block;
+  color: var(--gray);
+  margin-top: 3px;
+}
+.primary,
+.soft {
+  border-radius: 18px;
+}
+.planButtons .primary svg,
+.bottomActions .primary svg {
+  fill: none;
+}
+.primary {
+  box-shadow: 0 2px 4px #084de318;
+}
+:is(
+  .primary,
+  .soft,
+  .option,
+  .plain,
+  .circle,
+  .filter,
+  .imageSearch,
+  .resultTabs button,
+  .pin button,
+  .possibility button,
+  .sampleRow,
+  .preview,
+  .hero,
+  .timeLink,
+  .dropPhoto,
+  .dayOptions button,
+  .recent,
+  .inlineBtn,
+  .compareRow
+) {
+  transition:
+    transform 0.32s cubic-bezier(0.18, 0.85, 0.25, 1.32),
+    opacity 0.21s ease,
+    background-color 0.22s ease;
+}
+:is(
+  .circle,
+  .imageSearch,
+  .filter,
+  .plain,
+  .resultTabs button,
+  .pin button,
+  .possibility button,
+  .dayOptions button
+):active {
+  transform: scale(0.92);
+  opacity: 0.86;
+  transition-duration: 0.09s;
+}
+:is(
+  .primary,
+  .soft,
+  .dropPhoto,
+  .timeLink,
+  .hero,
+  .preview,
+  .sampleRow,
+  .option,
+  .recent,
+  .compareRow
+):active {
+  transform: scale(0.976);
+  opacity: 0.88;
+  transition-duration: 0.1s;
+}
+.bar .plain svg {
+  stroke-width: 1.9;
+}
+.sheetTitle .close {
+  width: 34px;
+  height: 34px;
+  background: #eff2f6;
+}
+.planning #panel .resultTabs {
+  background: #f1f3f7;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 14px;
+}
+.planning #panel .resultTabs button {
+  background: transparent;
+  border-radius: 11px;
+  color: #5b687b;
+  min-height: 31px;
+}
+.planning #panel .resultTabs .chosen {
+  background: #fff;
+  color: #115fe3;
+  box-shadow:
+    0 1px 4px #1a29441a,
+    0 0 0 0.5px #2b486608;
+}
+.resultTabs button {
+  white-space: nowrap;
+}
+.planning #panel h2 {
+  font-weight: 670;
+  margin: 10px 0 2px;
+  font-size: 20px;
+}
+.planning #panel .timeLink {
+  background: #fff6e5;
+  border-radius: 14px;
+}
+.planButtons .soft,
+.bottomActions .soft {
+  color: #145fdb;
+  background: #edf4ff;
+}
+.planning .planButtons {
+  margin-top: 12px;
+}
+#sheet .dropPhoto {
+  border: none;
+  border-radius: 20px;
+  padding: 26px 8px;
+  background: linear-gradient(115deg, #e9f2ff, #f4f8ff);
+}
+.dropPhoto svg {
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  padding: 12px;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  margin-bottom: 4px;
+}
+.dayOptions button {
+  border-color: transparent;
+  background: #f4f6fa;
+}
+.dayOptions button.selected {
+  background: #eaf2ff;
+  border-color: #7eafff;
+}
+.sunCard {
+  border-color: transparent;
+  border-radius: 20px;
+}
+.dayOptions button,
+.sunCard,
+.switch span {
+  backface-visibility: hidden;
+}
+.timing .switch.on:enabled {
+  background: #13b975;
+}
+@media (pointer: coarse), (max-width: 515px) {
+  #mapTools .zoomTools {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  #top {
+    left: 10px;
+    right: 10px;
+  }
+  .filters {
+    gap: 5px;
+  }
+  .filters .filter {
+    font-size: 12px;
+    padding: 0 10px;
+    gap: 3px;
+  }
+  .browse .bar {
+    gap: 0;
+    height: 54px;
+  }
+  .bar .areaTitle strong {
+    font-size: 17px;
+  }
+  .bar .areaTitle small {
+    font-size: 10px;
+  }
+  .browse .bar .plain {
+    width: 36px;
+  }
+  .resultTabs:not(.hotTabs) button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 345px) {
+  .filters .filter {
+    padding: 0 8px;
+  }
+  .areaTitle strong {
+    font-size: 16px;
+  }
+  .resultTabs:not(.hotTabs) button {
+    padding: 0 5px;
+  }
+  .filters .districtBtn svg {
+    display: none;
+  }
+}
+@media (max-height: 720px) {
+  #panel .grip,
+  #sheet .grip {
+    height: 18px;
+  }
+  .planning .planButtons {
+    margin-top: 8px;
+  }
+  .planning #panel h2 {
+    font-size: 18px;
+    margin-top: 6px;
+  }
+  #sheet .dropPhoto {
+    padding-block: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.crowdHint.noCoverage {
+  display: flex;
+  margin: 11px 0 6px;
+  padding: 10px 12px;
+  background: #f4f7fa;
+  border-radius: 12px;
+  color: #536780;
+}
+#sheet .startField .inlineBtn {
+  min-height: 44px;
+}
+
+/* Embedded browsers can briefly report 1 × 0 during a tab or keyboard transition.
+   Keep even the SDK's native resize handler away from a zero-height GL projection. */
+#mapWrap {
+  min-width: 180px;
+  min-height: 96px;
+}
+@media (max-width: 179px), (max-height: 180px) {
+  #screen {
+    width: var(--stable-width, 375px);
+    height: var(--stable-height, 750px);
+  }
+}

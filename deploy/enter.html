@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-auth="off" data-digits="off" data-scene="meili">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b4a">
+<meta name="referrer" content="no-referrer">
+<title>站这儿 · AI 摄影地图</title>
+<link rel="icon" href="/spot.svg">
+<link rel="stylesheet" href="/entry.css">
+</head>
+<body>
+<main id="entry">
+  <div class="landscapes" aria-hidden="true">
+    <picture data-id="meili" data-location="云南 · 梅里雪山" data-title="日照金山" class="current">
+      <source media="(max-aspect-ratio: 4/5)" srcset="/photos/meili-portrait.webp">
+      <img src="/photos/meili.webp" fetchpriority="high" alt="">
+    </picture>
+    <picture data-id="lake" data-location="杭州 · 西湖" data-title="晨雾泛舟">
+      <source media="(max-aspect-ratio: 4/5)" data-src="/photos/westlake-portrait.webp">
+      <img data-src="/photos/westlake.webp" alt="">
+    </picture>
+    <picture data-id="river" data-location="上海 · 北外滩" data-title="江畔落日">
+      <source media="(max-aspect-ratio: 4/5)" data-src="/photos/camera.jpg">
+      <img data-src="/photos/hero.jpg" alt="">
+    </picture>
+    <picture data-id="morning" data-location="云南 · 梅里雪山" data-title="云开雪霁">
+      <source media="(max-aspect-ratio: 4/5)" data-src="/photos/daybreak-portrait.webp">
+      <img data-src="/photos/daybreak.webp" alt="">
+    </picture>
+  </div>
+
+  <header class="masthead">
+    <div class="brand">
+      <svg class="symbol" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M2 12V7a5 5 0 0 1 5-5h5m16 0h5a5 5 0 0 1 5 5v5m0 16v5a5 5 0 0 1-5 5h-5M12 38H7a5 5 0 0 1-5-5v-5" stroke-width="2.7"/>
+        <path d="M20 34C18 32 9 23.5 9 17a11 11 0 0 1 22 0c0 6.5-9 15-11 17Z" fill="currentColor" stroke="none"/>
+        <circle cx="20" cy="17" r="4.4" fill="#ff593e" stroke="none"/>
+      </svg>
+      <strong>站这儿</strong><span>AI 摄影地图</span>
+    </div>
+    <nav aria-label="页面选项">
+      <button type="button" id="guideBtn" aria-label="使用指南" aria-controls="guide" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path d="M9.5 9.1a2.55 2.55 0 1 1 4.2 2.1c-1.2.85-1.7 1.1-1.7 2.4M12 16.6v.1"/></svg>
+        <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg><span>使用指南</span>
+      </button>
+      <button id="logout" hidden>退出</button>
+      <button id="viewerBtn" aria-label="只看照片" title="只看照片" aria-pressed="false">
+        <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></svg>
+        <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="action">
+    <section id="welcome">
+      <h1>下一张，<br>就站这儿<span class="stop">。</span></h1>
+      <p class="lead">用照片找机位，跟着 AI 拍同款。</p>
+      <form id="gate" hidden novalidate>
+        <label class="sr-only" for="access">访问码</label>
+        <div class="field">
+          <input type="password" id="access" name="access" required maxlength="120" autocomplete="one-time-code" placeholder="输入访问码" aria-describedby="error" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+          <button type="button" id="reveal" aria-label="显示访问码" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+          </button>
+        </div>
+        <button class="go" id="continue" type="submit" title="进入">
+          <span class="sr-only">进入</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg>
+        </button>
+        <p id="error" role="alert"></p>
+      </form>
+      <p id="pending" role="status">正在打开…</p>
+      <noscript>请启用 JavaScript 后再打开地图。</noscript>
+    </section>
+
+    <section id="choice" hidden>
+      <h1>出发吧<span class="stop">。</span></h1>
+      <div class="ways">
+        <div class="phone">
+          <div class="qr">
+            <img id="pass" alt="手机扫码打开地图" hidden>
+            <div id="qrMessage" role="status">正在生成二维码…</div>
+            <button id="refresh" hidden>刷新二维码</button>
+          </div>
+          <div class="caption"><strong>手机扫码打开</strong><span id="expiry">5 分钟内有效</span></div>
+        </div>
+        <a href="/map" id="web">
+          <span>在电脑上打开</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section id="guide" hidden aria-labelledby="guideTitle">
+      <h2 id="guideTitle">从找机位到按快门</h2>
+      <ol>
+        <li><strong>找机位</strong><p>看附近机位，或用照片找同款。</p></li>
+        <li><strong>挑时间</strong><p>对照光线和客流，挑个好时段。</p></li>
+        <li><strong>跟着拍</strong><p>按图站好，跟着相机里的提示拍。</p></li>
+      </ol>
+      <button id="backToEntry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M10 5l-7 7 7 7"/></svg>返回</button>
+    </section>
+  </div>
+
+  <footer>
+    <div class="counter" aria-hidden="true"><span id="number">01</span><span class="track"></span><span>03</span></div>
+    <div class="location" aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12s-8-6.8-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+      <span id="place">云南 · 梅里雪山</span>
+    </div>
+    <div id="photoInfo" hidden><span id="sceneTitle"></span> · AI 生成示意图</div>
+    <span id="photoStatus" role="status"></span>
+    <div class="gallery" role="group" aria-label="切换照片">
+      <button type="button" id="prev" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M10 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="next" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="/pair.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+.timeLink,
+.lightOptions,
+.lightOptions label,
+.planPlace,
+.clockLabel,
+.sunTicks,
+.clockSteps,
+.avoidLine,
+.avoidLine strong,
+.clockLabel span {
+  display: flex;
+  align-items: center;
+}
+.timeLink {
+  margin-top: 6px;
+  gap: 7px;
+  width: 100%;
+  min-height: 39px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  color: #754311;
+  background: linear-gradient(105deg, #fff2d9, #fff9ee 76%, #fff5e6);
+  font-size: 13px;
+}
+.timeLink svg:first-child {
+  color: #e58014;
+  stroke-width: 2.4;
+}
+.timeLink strong {
+  font-weight: 630;
+}
+.timeLink span {
+  margin-left: auto;
+}
+.lightOptions,
+.lightOptions label {
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+}
+.lightOptions {
+  margin: 10px 0;
+  border-radius: 12px;
+  background: #f4f7fb;
+  padding: 4px 11px;
+  min-height: 42px;
+}
+.lightOptions label:first-child {
+  color: #526174;
+}
+.lightOptions select {
+  border: none;
+  background: transparent;
+  color: #1d355b;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 5px 0;
+  min-width: 90px;
+  max-width: 130px;
+}
+.lightOptions .sunChoice {
+  color: #344765;
+  font-size: 13px;
+  white-space: nowrap;
+  gap: 4px;
+}
+.sunChoice input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #1166ee;
+}
+#sheet.timing {
+  padding-inline: 17px;
+  max-height: 93%;
+}
+.timing .sheetTitle {
+  margin-bottom: 4px;
+}
+.planPlace {
+  gap: 4px;
+  color: #566789;
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+.planPlace span {
+  font-size: 11px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.planPlace strong {
+  font-weight: 500;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.dayOptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 11px;
+}
+.dayOptions button {
+  padding: 7px 0;
+  gap: 3px;
+  flex-direction: column;
+  border: 1px solid #e6ebf3;
+  border-radius: 12px;
+  min-height: 53px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.dayOptions button strong {
+  font-weight: 560;
+}
+.dayOptions button small {
+  font-size: 11px;
+  max-width: 95%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #52657b;
+}
+.dayOptions button.selected {
+  border-color: #2c7bf9;
+  background: #eef5ff;
+  color: #0659dc;
+}
+.dayOptions button.selected small {
+  color: inherit;
+}
+.sunCard {
+  background: linear-gradient(165deg, #fff4df, #fffcf4 58%, #f4f7fd);
+  border: 1px solid #f9e7cb;
+  padding: 11px 14px 8px;
+  border-radius: 18px;
+}
+.noWindow {
+  background: #f5f7fb;
+  border-color: #e5ebf4;
+}
+.clockLabel,
+.sunTicks,
+.avoidLine,
+.clockSteps {
+  justify-content: space-between;
+}
+.clockLabel {
+  font-size: 12px;
+  color: #83501f;
+  font-weight: 560;
+}
+.clockLabel span {
+  gap: 5px;
+}
+.noWindow .clockLabel {
+  color: #536882;
+}
+.bestClock {
+  font-size: clamp(25px, 7.5vw, 33px);
+  font-weight: 685;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  line-height: 1.3;
+  margin: 4px 0;
+}
+.noSlot {
+  font-size: 17px;
+  display: block;
+  margin: 5px 0 3px;
+}
+.lightReason,
+.crowdHint,
+.sourceNotes p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #505f73;
+}
+.lightReason span {
+  display: block;
+}
+.sunCurve {
+  display: block;
+  width: 100%;
+  max-height: 60px;
+  margin: 0;
+}
+.sunTicks {
+  font-size: 11px;
+  color: #4f6081;
+  margin-top: -1px;
+}
+.clockSteps {
+  padding: 10px 5px;
+  gap: 5px;
+  border-bottom: 1px solid #edf0f7;
+  justify-content: space-evenly;
+}
+.clockSteps span {
+  text-align: center;
+  font-size: 11px;
+  color: #617189;
+}
+.clockSteps b {
+  display: block;
+  font-weight: 640;
+  color: #1b2b42;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.clockSteps svg {
+  color: #b8c2d2;
+}
+.avoidLine {
+  margin: 12px 0 5px;
+}
+.avoidLine strong {
+  font-size: 14px;
+  gap: 6px;
+}
+.switch {
+  position: relative;
+  border-radius: 20px;
+  width: 42px;
+  height: 25px;
+  background: #c6cfdd;
+}
+.switch.on:enabled {
+  background: var(--blue);
+}
+.switch span {
+  position: absolute;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  top: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #18365e38;
+}
+.switch.on:enabled span {
+  left: 20px;
+}
+.altTime {
+  color: #1260d6;
+  min-height: 32px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+#sheet.timing {
+  padding-bottom: 0;
+}
+.timingFooter {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: white;
+  padding: 7px 0 calc(11px + var(--safe-bottom));
+  box-shadow: 0 -7px 12px #fff;
+}
+.timingFooter .wide {
+  margin: 0;
+  height: 44px;
+}
+.sourceNotes {
+  font-size: 12px;
+  margin-top: 10px;
+  color: #52647b;
+}
+.sourceNotes summary {
+  padding: 6px 1px;
+  cursor: pointer;
+}
+.sourceNotes p {
+  margin: 4px 0;
+}
+@media (max-width: 350px) {
+  .timeLink {
+    padding: 6px 8px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .dayOptions button {
+    font-size: 11px;
+  }
+  #sheet.timing {
+    padding-inline: 12px;
+  }
+  .lightOptions {
+    padding: 4px 7px;
+  }
+}
+@media (max-height: 730px) {
+  .discover .markOuter img {
+    max-height: 20dvh;
+  }
+  .discover .dField input,
+  .discover .dField select {
+    height: 37px;
+  }
+  .discover .lightOptions {
+    margin: 6px 0;
+  }
+  .discover .markHints {
+    margin-top: 4px;
+  }
+  .discover .dField {
+    margin-top: 6px;
+  }
+  .timeLink {
+    min-height: 35px;
+    margin-top: 2px;
+  }
+  .planning #panel h2 {
+    margin-top: 5px;
+  }
+  .sunCurve {
+    max-height: 46px;
+  }
+  .timing .grip {
+    height: 13px;
+  }
+}
+@media (max-height: 760px), (min-width: 515px) and (max-height: 820px) {
+  .timing .grip {
+    height: 14px;
+  }
+  .timing .lightOptions {
+    min-height: 36px;
+    margin: 5px 0 8px;
+    padding-block: 1px;
+  }
+  .timing .planPlace {
+    margin: 1px 0 5px;
+  }
+  .dayOptions button {
+    min-height: 45px;
+    gap: 1px;
+    padding-block: 4px;
+  }
+  .dayOptions {
+    margin-bottom: 8px;
+  }
+  .sunCard {
+    padding: 9px 12px 7px;
+  }
+  .sunCurve {
+    max-height: 41px;
+  }
+  .bestClock {
+    font-size: 27px;
+    margin: 1px 0;
+  }
+  .clockSteps {
+    padding: 7px 4px;
+  }
+  .avoidLine {
+    margin: 8px 0 4px;
+  }
+  .trafficBars {
+    height: 26px;
+  }
+  .timing .sourceNotes {
+    margin-top: 0;
+  }
+}
+
+.flowResult,
+.flowSource {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.flowResult {
+  font-weight: 590;
+  color: #1c365d;
+  font-size: 13px;
+}
+.flowSource {
+  color: #596b83;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trafficBars {
+  height: 36px;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  margin-top: 7px;
+}
+.trafficBars span {
+  background: #cbd9ed;
+  border-radius: 3px;
+  flex: 1;
+}
+.trafficBars span.atTime {
+  background: #176afa;
+}
+.trafficScale,
+.compareAt,
+.compareLegend,
+.compareRow,
+.miniCompare {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.trafficScale {
+  font-size: 10px;
+  color: #687991;
+  margin: 2px 0 3px;
+}
+.sameTime summary {
+  font-size: 13px;
+  color: #1663d4;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.sameTime p,
+.districtInfo {
+  font-size: 12px;
+  color: #657288;
+  line-height: 1.65;
+  margin: 5px 0 9px;
+}
+.miniCompare {
+  gap: 8px;
+  margin: 5px 0;
+  font-size: 12px;
+}
+.miniCompare.here {
+  color: #1458c6;
+  font-weight: 600;
+}
+.miniCompare span {
+  flex-basis: 89px;
+}
+.miniCompare strong {
+  width: 26px;
+  text-align: right;
+}
+.miniCompare div,
+.cMeter {
+  height: 7px;
+  border-radius: 10px;
+  background: #edf1f7;
+  overflow: hidden;
+  flex: 1;
+}
+.miniCompare i,
+.cMeter i {
+  display: block;
+  height: 100%;
+  background: #92afd6;
+  border-radius: 10px;
+}
+.here i,
+.current .cMeter i {
+  background: #2170ff;
+}
+.resultTabs.hotTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.hotTabs button {
+  padding: 0 4px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.compareAt {
+  gap: 12px;
+  margin: 11px 0;
+}
+.compareAt select {
+  border: 1px solid #e2eaf6;
+  background: #f6f8fc;
+  border-radius: 11px;
+  padding: 8px 10px;
+  font-size: 15px;
+  color: #1d3f73;
+  flex: 1;
+  min-width: 0;
+}
+.compareLegend {
+  font-size: 12px;
+  color: #738299;
+  padding: 5px 4px;
+}
+.compareRow {
+  gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  text-align: left;
+  font-size: 15px;
+  border-bottom: 1px solid #edf1f7;
+  padding: 6px 3px;
+}
+.compareRow > span:first-child {
+  min-width: 47%;
+}
+.compareRow b {
+  text-align: right;
+  min-width: 30px;
+}
+.compareRow small {
+  font-weight: 400;
+  font-size: 11px;
+}
+.compareRow.current {
+  color: #135cdd;
+}
+.compareRow svg {
+  color: #92a1b5;
+}
+@media (max-width: 350px) {
+  .hotTabs button {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  .compareRow {
+    gap: 6px;
+  }
+  .compareRow small {
+    font-size: 10px;
+  }
+}

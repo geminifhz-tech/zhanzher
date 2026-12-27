@@ -1,0 +1,30 @@
+[Unit]
+Description=SpotKit mobile camera preview
+After=network.target
+
+[Service]
+User=spotkit
+Group=spotkit
+DynamicUser=yes
+WorkingDirectory=/opt/spotkit
+EnvironmentFile=/etc/spotkit.env
+EnvironmentFile=-/etc/spotkit-vision.env
+EnvironmentFile=-/etc/spotkit-flow.env
+ExecStart=/usr/bin/node /opt/spotkit/server.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+StateDirectory=spotkit
+StateDirectoryMode=0700
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
